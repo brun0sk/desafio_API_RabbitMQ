@@ -1,0 +1,12 @@
+FROM mysql:8.0
+
+ENV MYSQL_DATABASE=licitacoes_db \
+    MYSQL_ROOT_PASSWORD=your_mysql_root_password \
+    MYSQL_USER=your_mysql_user \
+    MYSQL_PASSWORD=your_mysql_password
+
+COPY create.sql /docker-entrypoint-initdb.d/
+
+EXPOSE 3306
+
+CMD ["mysqld"]
